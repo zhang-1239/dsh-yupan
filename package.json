@@ -1,0 +1,65 @@
+{
+  "name": "@zhangxij/dsh-yupan",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "记录自己的价格判断，到期手动填入实际值，沉淀个人偏差画像。不获取行情，不提供建议。",
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhang-1239/dsh-yupan.git"
+  },
+  "homepage": "https://github.com/zhang-1239/dsh-yupan#readme",
+  "bugs": {
+    "url": "https://github.com/zhang-1239/dsh-yupan/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "harness",
+    "cordis",
+    "forecast",
+    "journal",
+    "prediction",
+    "bias"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "seed.js",
+    "cordis.patch.yml",
+    "lib/*.js",
+    "locale/*.json",
+    "icon.svg",
+    "icon-512.png",
+    "screenshots.json",
+    "docs/screenshots",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check seed.js && node --check lib/db.js && node --check lib/compare.js && node --check lib/parse.js && node --check lib/ocr.js",
+    "seed": "node seed.js",
+    "prepublishOnly": "npm run check"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

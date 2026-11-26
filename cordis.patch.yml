@@ -1,0 +1,4 @@
+- insert:
+    - id: yupan
+      name: '@zhangxij/dsh-yupan'
+      config: {}

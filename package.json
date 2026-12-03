@@ -1,6 +1,6 @@
 {
   "name": "@zhangxij/dsh-yupan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "description": "记录自己的价格判断，到期手动填入实际值，沉淀个人偏差画像。不获取行情，不提供建议。",
@@ -51,7 +51,9 @@
     "prepublishOnly": "npm run check"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
@@ -61,5 +63,8 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "engines": {
+    "dsh": "^0.2.1"
   }
 }
